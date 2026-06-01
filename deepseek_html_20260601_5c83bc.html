@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ICPA Accounting Services | Permit Management Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+        }
+
+        /* Moving Background Animation: Blue, Gold, White */
+        body {
+            min-height: 100vh;
+            background: linear-gradient(125deg, #0a2f6c, #d4af37, #f5f5f5);
+            background-size: 300% 300%;
+            animation: driftBackground 14s ease infinite;
+            padding: 0;
+            margin: 0;
+        }
+
+        @keyframes driftBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Main glassmorphic container */
+        .app-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            background: rgba(10, 47, 108, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 0.8rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-btn:hover {
+            background: #d4af37;
+            color: #0a2f6c;
+            transform: scale(1.02);
+        }
+
+        /* Cards & content panels */
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 32px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+        }
+
+        h1, h2, h3 {
+            color: #0a2f6c;
+            font-weight: 700;
+        }
+
+        .gold-accent {
+            color: #b8860b;
+            border-left: 5px solid #d4af37;
+            padding-left: 1rem;
+        }
+
+        /* Table styles for main permit dashboard */
+        .permit-matrix {
+            width: 100%;
+            border-collapse: collapse;
+            overflow-x: auto;
+            display: block;
+        }
+
+        .permit-matrix th, .permit-matrix td {
+            border: 2px solid #0a2f6c;
+            padding: 12px 8px;
+            text-align: center;
+            background: rgba(255,255,240,0.9);
+        }
+
+        .permit-matrix th {
+            background: #0a2f6c;
+            color: white;
+            font-weight: bold;
+        }
+
+        .view-profile-link {
+            background: #d4af37;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #0a2f6c;
+            transition: 0.2s;
+        }
+
+        .view-profile-link:hover {
+            background: #f5c542;
+            transform: scale(0.97);
+        }
+
+        /* Four vertical thick columns style (grid used) */
+        .four-column-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            border: 3px solid #0a2f6c;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            background: white;
+        }
+
+        .grid-header {
+            background: #0a2f6c;
+            color: white;
+            padding: 12px;
+            font-weight: bold;
+            text-align: center;
+            border-right: 4px solid #d4af37;
+        }
+
+        .grid-header:last-child {
+            border-right: none;
+        }
+
+        .grid-item {
+            padding: 12px;
+            border-right: 4px solid #d4af37;
+            background: #fefef7;
+            min-height: 100px;
+            vertical-align: top;
+        }
+
+        .grid-item:last-child {
+            border-right: none;
+        }
+
+        .client-extra {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0.8rem 0 1.2rem 0;
+            padding: 0.8rem;
+            background: #eef3ff;
+            border-radius: 20px;
+            border-left: 6px solid #d4af37;
+        }
+
+        .client-extra label {
+            font-weight: bold;
+            color: #0a2f6c;
+        }
+
+        input, select, button {
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+        }
+
+        .btn-add {
+            background: #d4af37;
+            color: #0a2f6c;
+            font-weight: bold;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-add:hover {
+            background: #c5a028;
+            transform: scale(1.02);
+        }
+
+        .search-bar {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 12px;
+            font-size: 1rem;
+        }
+
+        .client-list-item {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-left: 8px solid #d4af37;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .inline-edit {
+            display: inline-flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: #d4af37;
+        }
+
+        .file-link {
+            background: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 0 #0a2f6c;
+        }
+
+        @media (max-width: 780px) {
+            .four-column-grid {
+                grid-template-columns: 1fr;
+            }
+            .grid-item {
+                border-right: none;
+                border-bottom: 4px solid #d4af37;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="appRoot">
+    <div class="nav-bar" id="navigationBar">
+        <button class="nav-btn" data-nav="welcome">🏠 WELCOME</button>
+        <button class="nav-btn" data-nav="dashboard">📊 PERMIT MATRIX</button>
+        <button class="nav-btn" data-nav="clientlist">📋 CLIENT LIST</button>
+        <button class="nav-btn" data-nav="sanitary">🧼 SANITARY</button>
+        <button class="nav-btn" data-nav="fire">🔥 FIRE</button>
+        <button class="nav-btn" data-nav="cenro">🌿 CENRO</button>
+        <button class="nav-btn" data-nav="brgy">🏘️ BRGY CLEARANCE</button>
+        <button class="nav-btn" data-nav="lease">📄 CONTRACT LEASE</button>
+        <button class="nav-btn" data-nav="tax">💰 TAX DECLARATION</button>
+    </div>
+    <div id="dynamicContent"></div>
+    <footer>ICPA ACCOUNTING SERVICES — compliance & permits intelligence</footer>
+</div>
+
+<script>
+    // ---------- DATA MODELS ----------
+    let clients = [
+        { id: 1, name: "Sunrise Bakery", address: "123 Main St, Manila", contact: "09171234567" },
+        { id: 2, name: "Harbor Cargo Logistics", address: "45 Pier Ave, Cebu", contact: "09225567890" },
+        { id: 3, name: "Golden Leaf Restaurant", address: "78 Laurel St, Davao", contact: "09339876543" }
+    ];
+
+    // Permit types
+    const permitTypes = ['sanitary', 'fire', 'cenro', 'brgy', 'lease', 'tax'];
+    // permitData: { clientId, expirationDate, status, attachmentName, attachmentDataURL }
+    let permitDataStore = {};
+
+    // Helper: initialize permit store with sample data for each type & each client
+    function initPermitData() {
+        permitTypes.forEach(type => {
+            if (!permitDataStore[type]) permitDataStore[type] = [];
+            // ensure all 3 existing clients have sample entries
+            clients.forEach(client => {
+                const existing = permitDataStore[type].find(p => p.clientId === client.id);
+                if (!existing) {
+                    const randomDate = new Date();
+                    randomDate.setMonth(randomDate.getMonth() + (Math.floor(Math.random() * 8) + 2));
+                    const expDate = randomDate.toISOString().slice(0,10);
+                    const statusOptions = ['Online submission', 'pending', 'delivered'];
+                    const randStatus = statusOptions[Math.floor(Math.random() * 3)];
+                    permitDataStore[type].push({
+                        clientId: client.id,
+                        expirationDate: expDate,
+                        status: randStatus,
+                        attachmentName: "",
+                        attachmentDataURL: ""
+                    });
+                }
+            });
+        });
+    }
+
+    // Global save to localStorage
+    function saveToLocal() {
+        const dataToStore = { clients, permitDataStore };
+        localStorage.setItem("icpa_app_data", JSON.stringify(dataToStore));
+    }
+
+    function loadFromLocal() {
+        const raw = localStorage.getItem("icpa_app_data");
+        if (raw) {
+            try {
+                const parsed = JSON.parse(raw);
+                clients = parsed.clients;
+                permitDataStore = parsed.permitDataStore;
+                return;
+            } catch(e) {}
+        }
+        // default clients already defined, but ensure permit store default
+        initPermitData();
+    }
+
+    // Helper: get permit entry for a client and type
+    function getPermitEntry(type, clientId) {
+        let arr = permitDataStore[type];
+        if (!arr) {
+            permitDataStore[type] = [];
+            arr = permitDataStore[type];
+        }
+        let entry = arr.find(e => e.clientId === clientId);
+        if (!entry) {
+            entry = { clientId, expirationDate: "2026-12-31", status: "pending", attachmentName: "", attachmentDataURL: "" };
+            arr.push(entry);
+        }
+        return entry;
+    }
+
+    function updatePermitField(type, clientId, field, value) {
+        const entry = getPermitEntry(type, clientId);
+        entry[field] = value;
+        saveToLocal();
+        reRenderCurrentView();
+    }
+
+    function updateClientField(clientId, field, value) {
+        const client = clients.find(c => c.id === clientId);
+        if (client) {
+            client[field] = value;
+            saveToLocal();
+            reRenderCurrentView();
+        }
+    }
+
+    function addNewClientToSystem(name, address, contact) {
+        const newId = clients.length ? Math.max(...clients.map(c=>c.id)) + 1 : 4;
+        const newClient = { id: newId, name: name || "New Business", address: address || "Address here", contact: contact || "N/A" };
+        clients.push(newClient);
+        // for each permit type, create default entry for new client
+        permitTypes.forEach(type => {
+            if (!permitDataStore[type]) permitDataStore[type] = [];
+            permitDataStore[type].push({
+                clientId: newId,
+                expirationDate: "2027-01-01",
+                status: "pending",
+                attachmentName: "",
+                attachmentDataURL: ""
+            });
+        });
+        saveToLocal();
+        reRenderCurrentView();
+    }
+
+    function addExtraClientToCurrentPermit(type, clientName, address, contact) {
+        addNewClientToSystem(clientName, address, contact);
+    }
+
+    // helper: attach file for given permit & client
+    function attachFileForPermit(type, clientId, file) {
+        if (!file) return;
+        const allowed = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'];
+        if (!allowed.includes(file.type)) {
+            alert("Only PDF, JPG, JPEG files allowed");
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            const dataURL = ev.target.result;
+            const entry = getPermitEntry(type, clientId);
+            entry.attachmentDataURL = dataURL;
+            entry.attachmentName = file.name;
+            saveToLocal();
+            reRenderCurrentView();
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // current active view state
+    let currentView = "welcome";
+
+    function reRenderCurrentView() {
+        if (currentView === "welcome") renderWelcome();
+        else if (currentView === "dashboard") renderDashboard();
+        else if (currentView === "clientlist") renderClientList();
+        else if (permitTypes.includes(currentView)) renderPermitPage(currentView);
+    }
+
+    // ---------- RENDER WELCOME ----------
+    function renderWelcome() {
+        const container = document.getElementById("dynamicContent");
+        container.innerHTML = `
+            <div class="dashboard-card" style="text-align: center;">
+                <h1 style="font-size: 3rem; margin-bottom: 0.5rem;">🏛️ ICPA ACCOUNTING SERVICES</h1>
+                <h2 class="gold-accent" style="font-size: 1.8rem;">“Precision in Permits, Excellence in Compliance”</h2>
+                <div style="margin: 2rem 0; font-size: 1.2rem;">
+                    <p>✅ Sanitary | 🔥 Fire | 🌿 CENRO | 🏘️ Brgy Clearance | 📄 Contract of Lease | 💰 Tax Declaration</p>
+                    <p>📌 Manage permits, track expirations, upload documents & monitor workflow status</p>
+                </div>
+                <button class="btn-add" id="exploreDashboardBtn">📋 Go to Permit Matrix →</button>
+            </div>
+        `;
+        document.getElementById("exploreDashboardBtn")?.addEventListener("click", () => {
+            currentView = "dashboard";
+            reRenderCurrentView();
+        });
+    }
+
+    // dashboard with business name & permit columns
+    function renderDashboard() {
+        let html = `<div class="dashboard-card"><h2>📋 Permit Monitoring Matrix</h2><p>Click 'View' under each permit to manage detailed profile</p><div style="overflow-x:auto;"><table class="permit-matrix">`;
+        html += `<thead><tr><th>Business Name</th><th>Sanitary</th><th>Fire</th><th>CENRO</th><th>Brgy Clearance</th><th>Contract of Lease</th><th>Tax Declaration</th></tr></thead><tbody>`;
+        clients.forEach(client => {
+            html += `<tr><td><strong>${escapeHtml(client.name)}</strong><br><small>${client.address}</small></td>`;
+            permitTypes.forEach(type => {
+                const statusIcon = getPermitEntry(type, client.id).status === "delivered" ? "✅" : (getPermitEntry(type, client.id).status === "pending" ? "⏳" : "📎");
+                html += `<td><button class="view-profile-link" data-type="${type}" data-clientid="${client.id}">View ${statusIcon}</button></td>`;
+            });
+            html += `</tr>`;
+        });
+        html += `</tbody></table></div><div style="margin-top:20px;"><button class="btn-add" id="addClientFromDashboard">➕ Add New Client</button></div></div>`;
+        container().innerHTML = html;
+        document.querySelectorAll(".view-profile-link").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const permitType = btn.getAttribute("data-type");
+                currentView = permitType;
+                reRenderCurrentView();
+            });
+        });
+        document.getElementById("addClientFromDashboard")?.addEventListener("click", () => {
+            const newName = prompt("Enter business name:", "New Enterprise");
+            if(newName) addNewClientToSystem(newName, "Add address in client list", "Contact number needed");
+        });
+    }
+
+    // CLIENT LIST page with search + add extra client + separate column style
+    function renderClientList() {
+        let searchTerm = "";
+        let searchHtml = `<div class="dashboard-card"><h2>📇 Client Directory</h2><div class="search-bar"><input type="text" id="clientSearchInput" placeholder="🔍 Search by name, address or contact..." autocomplete="off"><button id="clearSearchBtn" class="view-profile-link">Clear</button></div><div id="clientListContainer"></div><button class="btn-add" id="globalAddClientBtn">+ Add Additional Client</button></div>`;
+        container().innerHTML = searchHtml;
+        const searchInput = document.getElementById("clientSearchInput");
+        const containerDiv = document.getElementById("clientListContainer");
+        function filterAndRender() {
+            const term = searchInput.value.toLowerCase();
+            const filtered = clients.filter(c => c.name.toLowerCase().includes(term) || c.address.toLowerCase().includes(term) || c.contact.includes(term));
+            containerDiv.innerHTML = filtered.map(client => `
+                <div class="client-list-item">
+                    <div style="display:flex; justify-content:space-between; align-items:center;"><h3>🏢 ${escapeHtml(client.name)}</h3></div>
+                    <p>📍 Address: ${escapeHtml(client.address)}</p>
+                    <p>📞 Contact: ${escapeHtml(client.contact)}</p>
+                    <div style="margin-top:10px;"><button class="view-profile-link edit-client-btn" data-id="${client.id}">✏️ Edit Client</button></div>
+                </div>
+            `).join("");
+            document.querySelectorAll(".edit-client-btn").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    const cid = parseInt(btn.getAttribute("data-id"));
+                    const client = clients.find(c=>c.id === cid);
+                    if(client){
+                        const newName = prompt("Edit Business Name:", client.name);
+                        if(newName) updateClientField(cid, "name", newName);
+                        const newAddr = prompt("Edit Address:", client.address);
+                        if(newAddr) updateClientField(cid, "address", newAddr);
+                        const newContact = prompt("Edit Contact No:", client.contact);
+                        if(newContact) updateClientField(cid, "contact", newContact);
+                        filterAndRender();
+                    }
+                });
+            });
+        }
+        searchInput.addEventListener("input", filterAndRender);
+        document.getElementById("clearSearchBtn")?.addEventListener("click",()=>{searchInput.value="";filterAndRender();});
+        document.getElementById("globalAddClientBtn")?.addEventListener("click",()=>{
+            const name = prompt("New client business name:", "ABC Ventures");
+            if(name){
+                addNewClientToSystem(name, "Enter address", "09xxxxxxxxx");
+                filterAndRender();
+            }
+        });
+        filterAndRender();
+    }
+
+    // RENDER PERMIT PAGE (SANITARY, FIRE, CENRO, BRGY, LEASE, TAX)
+    function renderPermitPage(type) {
+        const displayName = type.toUpperCase().replace("_", " ");
+        let html = `<div class="dashboard-card"><h2>📌 ${displayName} PERMIT MANAGEMENT</h2><p><strong>Four-Column Grid (Thick Vertical Lines) | Expiration & Status | File Attach</strong></p><div id="permitClientsList"></div><div style="text-align: center;"><button class="btn-add" id="addClientSpecificPermit">➕ Add New Client (for ${displayName})</button></div></div>`;
+        container().innerHTML = html;
+        const listContainer = document.getElementById("permitClientsList");
+        function renderPermitRows() {
+            listContainer.innerHTML = "";
+            clients.forEach(client => {
+                const permit = getPermitEntry(type, client.id);
+                // Four vertical thick lines grid
+                const gridHtml = `
+                    <div class="four-column-grid">
+                        <div class="grid-item">
+                            <strong>👤 Client Name (Editable)</strong><br>
+                            <div class="inline-edit">
+                                <input type="text" id="name_${type}_${client.id}" value="${escapeHtml(client.name)}" style="width:100%;">
+                                <button class="save-name-btn" data-id="${client.id}" data-type="${type}" style="background:#d4af37;">💾 Save</button>
+                            </div>
+                        </div>
+                        <div class="grid-item">
+                            <strong>📅 Expiration Date</strong><br>
+                            <input type="date" id="exp_${type}_${client.id}" value="${permit.expirationDate}">
+                        </div>
+                        <div class="grid-item">
+                            <strong>⚙️ Process Status</strong><br>
+                            <select id="status_${type}_${client.id}">
+                                <option value="Online submission" ${permit.status === "Online submission" ? "selected" : ""}>Online submission</option>
+                                <option value="pending" ${permit.status === "pending" ? "selected" : ""}>pending</option>
+                                <option value="delivered" ${permit.status === "delivered" ? "selected" : ""}>delivered</option>
+                            </select>
+                        </div>
+                        <div class="grid-item">
+                            <strong>📎 Attach File (PDF/JPG)</strong><br>
+                            <input type="file" id="file_${type}_${client.id}" accept=".pdf, .jpg, .jpeg, image/jpeg, application/pdf">
+                            ${permit.attachmentName ? `<div><a href="${permit.attachmentDataURL}" target="_blank" class="file-link">📄 ${permit.attachmentName}</a></div>` : `<span>No file</span>`}
+                        </div>
+                    </div>
+                    <div class="client-extra">
+                        <div><label>🏠 Address:</label> <input type="text" id="addr_${type}_${client.id}" value="${escapeHtml(client.address)}" style="width:200px;"></div>
+                        <div><label>📞 Contact No:</label> <input type="text" id="contact_${type}_${client.id}" value="${escapeHtml(client.contact)}" style="width:160px;"></div>
+                        <button class="save-extra-btn" data-id="${client.id}" style="background:#0a2f6c; color:white;">💾 Save Address/Contact</button>
+                    </div>
+                    <hr>
+                `;
+                listContainer.insertAdjacentHTML("beforeend", gridHtml);
+                // attach change listeners
+                const expField = document.getElementById(`exp_${type}_${client.id}`);
+                const statusField = document.getElementById(`status_${type}_${client.id}`);
+                const fileField = document.getElementById(`file_${type}_${client.id}`);
+                const saveNameBtn = document.querySelector(`.save-name-btn[data-id="${client.id}"]`);
+                const saveExtraBtn = document.querySelector(`.save-extra-btn[data-id="${client.id}"]`);
+                const addrInput = document.getElementById(`addr_${type}_${client.id}`);
+                const contactInput = document.getElementById(`contact_${type}_${client.id}`);
+                expField.addEventListener("change", (e) => updatePermitField(type, client.id, "expirationDate", e.target.value));
+                statusField.addEventListener("change", (e) => updatePermitField(type, client.id, "status", e.target.value));
+                if(saveNameBtn) saveNameBtn.addEventListener("click", () => {
+                    const newName = document.getElementById(`name_${type}_${client.id}`).value;
+                    if(newName) updateClientField(client.id, "name", newName);
+                });
+                if(saveExtraBtn) saveExtraBtn.addEventListener("click", () => {
+                    const newAddr = addrInput.value;
+                    const newContact = contactInput.value;
+                    updateClientField(client.id, "address", newAddr);
+                    updateClientField(client.id, "contact", newContact);
+                });
+                fileField.addEventListener("change", (e) => {
+                    if(e.target.files.length) attachFileForPermit(type, client.id, e.target.files[0]);
+                });
+            });
+        }
+        renderPermitRows();
+        document.getElementById("addClientSpecificPermit").addEventListener("click", () => {
+            const newName = prompt("Enter new business name:", "New Client");
+            if(newName){
+                const newAddr = prompt("Address:", "Address line");
+                const newContact = prompt("Contact No:", "09xxxxxxxxx");
+                addNewClientToSystem(newName, newAddr || "Address", newContact || "N/A");
+                renderPermitRows();  // re-render rows after addition
+            }
+        });
+    }
+
+    function container() {
+        return document.getElementById("dynamicContent");
+    }
+
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    // Navigation listeners
+    function bindNavigation() {
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const navVal = btn.getAttribute("data-nav");
+                if(navVal === "welcome") currentView = "welcome";
+                else if(navVal === "dashboard") currentView = "dashboard";
+                else if(navVal === "clientlist") currentView = "clientlist";
+                else if(permitTypes.includes(navVal)) currentView = navVal;
+                reRenderCurrentView();
+            });
+        });
+    }
+
+    // Bootstrap App
+    loadFromLocal();
+    // ensure all permit data for existing clients
+    permitTypes.forEach(type => {
+        if (!permitDataStore[type]) permitDataStore[type] = [];
+        clients.forEach(client => {
+            if(!permitDataStore[type].find(p=>p.clientId === client.id)){
+                permitDataStore[type].push({ clientId: client.id, expirationDate: "2026-09-30", status: "pending", attachmentName: "", attachmentDataURL: "" });
+            }
+        });
+    });
+    saveToLocal();
+    renderWelcome();
+    bindNavigation();
+</script>
+</body>
+</html>
